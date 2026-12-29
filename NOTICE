@@ -1,0 +1,33 @@
+AndroidPane
+Copyright 2026 AndroidPane contributors
+
+This product includes software developed for AndroidPane and is licensed
+under the Apache License, Version 2.0.
+
+AndroidPane does not redistribute the Android SDK, Android Emulator, system
+images, or a Java runtime. On first launch the app downloads those components
+from their publishers after the user accepts the applicable licenses:
+
+- Android SDK Command-line Tools, Android Emulator, platform-tools, and
+  ARM64 system images are downloaded from Google. Use is governed by the
+  Android Software Development Kit License Agreement:
+  https://developer.android.com/studio/terms
+  The emulator binaries themselves are largely Apache License 2.0.
+  AOSP images (`default`) do not include Google Play. Google Play images
+  (`google_apis_playstore`) are also covered by the Arm DBT license shown
+  in the app before those images are downloaded.
+
+- If no Java 17+ runtime is found, AndroidPane downloads Eclipse Temurin
+  JRE 21 for macOS aarch64 from Adoptium. Temurin is licensed under
+  GPL-2.0 with the Classpath Exception:
+  https://adoptium.net/about/
+
+gRPC Swift and SwiftNIO are Apache License 2.0 dependencies used to talk to
+the emulator's local control interface.
+
+Android is a trademark of Google LLC. AndroidPane is an independent project
+and is not affiliated with Google.
+
+The Android robot silhouette used in the app icon is reproduced or modified
+from work created and shared by Google and used according to terms described
+in the Creative Commons 3.0 Attribution License.
