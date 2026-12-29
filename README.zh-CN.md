@@ -37,11 +37,15 @@ AndroidPane 仓库本身不包含也不分发 Google 的 SDK、系统镜像或 J
 
 - Apple Silicon Mac（`arm64`）
 - macOS 15 或更高版本
-- **完整版 Xcode**（Xcode 16+；仅安装 Command Line Tools 缺少 `SwiftUIMacros` 插件）
+- **完整版 Xcode**（Xcode 16+；仅安装 Command Line Tools 缺少 `SwiftUIMacros` 插件）：仅从源码编译时需要，使用预编译安装包则不需要
 - 首次启动需要网络连接
 - 约 8 GB 以上可用磁盘空间（Google Play 镜像需要更多）
 
 系统支持硬件虚拟化（`kern.hv_support = 1`）时自动启用，否则回退到软件模拟。
+
+## 下载安装
+
+从 [GitHub Releases](https://github.com/ChenZengQing/AndroidPane/releases/latest) 下载 `macos-arm64.zip`，解压后把 `AndroidPane.app` 拖入「应用程序」。预编译版无需安装 Xcode。若 macOS 拦截了首次打开，请到 **系统设置 → 隐私与安全性** 点击 **仍要打开**。
 
 ## 编译与安装
 

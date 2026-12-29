@@ -37,11 +37,15 @@ AndroidPane does not redistribute the SDK, system images, or JRE.
 
 - Apple Silicon Mac (`arm64`)
 - macOS 15 or later
-- **Full Xcode** (Xcode 16+; Command Line Tools alone does not ship `SwiftUIMacros`)
+- **Full Xcode** (Xcode 16+; Command Line Tools alone does not ship `SwiftUIMacros`): only needed when building from source, not when using the prebuilt app
 - Network access on first launch
 - ~8 GB free disk space (more for Google Play images)
 
 Hardware virtualization (`kern.hv_support = 1`) is used when available; otherwise the emulator falls back to software emulation.
+
+## Download and install
+
+Download the `macos-arm64.zip` file from [GitHub Releases](https://github.com/ChenZengQing/AndroidPane/releases/latest), unzip it, and drag `AndroidPane.app` into Applications. The prebuilt app does not require Xcode. If macOS blocks it on first launch, open **System Settings → Privacy & Security** and choose **Open Anyway**.
 
 ## Build & Install
 
