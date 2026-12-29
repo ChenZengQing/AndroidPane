@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AndroidPane — 原生轻量的 macOS Android 模拟器</title>
+  <meta name="description" content="AndroidPane 是一款面向 Apple Silicon Mac 的开源轻量 Android 模拟器客户端，使用 SwiftUI + Metal 原生开发，自动下载 Google 官方 Android Emulator。">
+  <meta property="og:title" content="AndroidPane — 原生轻量的 macOS Android 模拟器">
+  <meta property="og:description" content="纯 SwiftUI + Metal 原生构建，免终端配置，开源 Apache-2.0。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ribbon ribbon-a"></div>
+    <div class="ribbon ribbon-b"></div>
+    <div class="ribbon ribbon-c"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="#top">
+          <img src="./icon.png" alt="AndroidPane" width="28" height="28">
+          <span>AndroidPane</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#features" data-i18n="nav.features">核心特性</a>
+          <a href="#architecture" data-i18n="nav.arch">架构说明</a>
+          <a href="#shortcuts" data-i18n="nav.shortcuts">快捷键</a>
+          <a href="#download" data-i18n="nav.download">下载</a>
+        </div>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn active" data-lang="zh">中</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a class="nav-github" href="https://github.com/ChenZengQing/AndroidPane" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow hero-reveal d1">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="hero.badge">v0.2.0 · Apple Silicon · Apache-2.0</span>
+          </div>
+
+          <h1 class="hero-reveal d2">
+            <span data-i18n="hero.title1">把 Android 装进</span><br>
+            <span class="accent" data-i18n="hero.title2">原生 macOS 窗口</span>
+          </h1>
+
+          <p class="hero-lead hero-reveal d3" data-i18n="hero.lead">
+            使用 SwiftUI + Metal 原生打造的开源轻量 Android 模拟器客户端。首次启动自动拉取 Google 官方模拟器，后台无头运行，前台流畅呈现。
+          </p>
+
+          <div class="hero-cta hero-reveal d4">
+            <a class="btn btn-primary" href="https://github.com/ChenZengQing/AndroidPane/releases/latest" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span data-i18n="hero.download">下载最新版</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/ChenZengQing/AndroidPane" target="_blank" rel="noopener noreferrer" data-i18n="hero.source">
+              查看源码
+            </a>
+          </div>
+
+          <div class="hero-meta hero-reveal d4">
+            <span data-i18n="hero.meta1">macOS 15+</span>
+            <i class="sep">·</i>
+            <span data-i18n="hero.meta2">压缩包约 10 MB</span>
+            <i class="sep">·</i>
+            <span data-i18n="hero.meta3">无 Electron / JVM 外壳</span>
+          </div>
+        </div>
+
+        <!-- Interactive Window Mockup -->
+        <div class="hero-stage hero-reveal d5">
+          <div class="stage-glow" aria-hidden="true"></div>
+
+          <div class="pane-window" id="paneWindow">
+            <div class="pane-titlebar">
+              <div class="title-left">
+                <div class="lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="win-title">
+                  <strong>Pixel 6</strong>
+                  <small>Android 16</small>
+                </div>
+              </div>
+
+              <div class="win-tools" role="toolbar" aria-label="Window preview controls">
+                <button type="button" class="tool-btn" id="btnShot" title="截屏 (⇧⌘S)" data-i18n-title="mock.tip.shot" aria-label="Screenshot">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="btnRotate" title="横竖屏切换 (⇧⌘L)" data-i18n-title="mock.tip.rotate" aria-label="Rotate">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="btnFinger" title="Touch ID 指纹 (⇧⌘T)" data-i18n-title="mock.tip.finger" aria-label="Fingerprint">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+                </button>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <button type="button" class="tool-btn" id="btnFiles" title="文件传输 (⇧⌘F)" data-i18n-title="mock.tip.files" aria-label="File transfer">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="btnQR" title="扫描二维码 (⇧⌘K)" data-i18n-title="mock.tip.qr" aria-label="Scan QR">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2h-2zm4 0h2v6h-6v-2m4-4v2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="pane-body">
+              <div class="pane-screen-wrap">
+                <div class="android-screen">
+                  <div class="camera-hole" aria-hidden="true"></div>
+                  <div class="status-bar">
+                    <span id="statusClock">14:48</span>
+                    <div class="status-icons" aria-hidden="true">
+                      <svg width="12" height="10" viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.6 1.4 3.4a9.6 9.6 0 0 1 13.2 0L8 10.6z"/></svg>
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M1 11h10V1L1 11z"/></svg>
+                      <svg width="16" height="10" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="15" height="8" rx="1.6"/><rect x="2.8" y="3.8" width="10" height="4.4" rx="0.6" fill="currentColor" stroke="none"/><path d="M18 4.4v3.2" stroke-linecap="round"/></svg>
+                    </div>
+                  </div>
+
+                  <div class="android-hero-content">
+                    <div class="android-clock" id="heroClock">14:48</div>
+                    <div class="android-date" id="heroDate">12月29日 周二</div>
+                  </div>
+
+                  <div class="android-app-grid" aria-hidden="true">
+                    <div class="app-tile">
+                      <div class="app-glyph g1">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e9fff7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      </div>
+                      <span>Play</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="app-glyph g2">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8f5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+                      </div>
+                      <span data-i18n="mock.app.photos">相册</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="app-glyph g3">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0f9f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                      </div>
+                      <span data-i18n="mock.app.settings">设置</span>
+                    </div>
+                    <div class="app-tile">
+                      <div class="app-glyph g4">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e9fbff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                      </div>
+                      <span data-i18n="mock.app.browser">浏览器</span>
+                    </div>
+                  </div>
+
+                  <div class="android-search" aria-hidden="true">
+                    <span data-i18n="mock.search">搜索应用或网页</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  </div>
+
+                  <div class="shutter-flash" id="shutterFlash"></div>
+                  <div class="fp-overlay" id="fpOverlay">
+                    <div class="fp-ring">
+                      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+                    </div>
+                    <span data-i18n="mock.fp.done">Touch ID 已验证</span>
+                  </div>
+                  <div class="screen-toast" id="screenToast"></div>
+                </div>
+
+                <div class="android-navbar" id="androidNavbar">
+                  <button type="button" aria-label="Back" data-toast-key="toast.back">
+                    <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5 4.5 7l5 4.5"/></svg>
+                  </button>
+                  <button type="button" aria-label="Home" data-toast-key="toast.home">
+                    <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.8"/></svg>
+                  </button>
+                  <button type="button" aria-label="Recents" data-toast-key="toast.recents">
+                    <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.6" y="2.6" width="8.8" height="8.8" rx="1.6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Side Panel -->
+              <aside class="pane-panel" id="panePanel" aria-label="Tool panel preview">
+                <div class="panel-inner" id="panelFiles">
+                  <div class="panel-head">
+                    <span data-i18n="mock.panel.files">文件传输</span>
+                    <button type="button" class="panel-close" data-close-panel aria-label="Close">×</button>
+                  </div>
+                  <div class="drop-zone" data-i18n="mock.panel.drop">拖入 APK 直接安装，或拖入图片 / 文件发送至设备</div>
+                  <div class="transfer-row">
+                    <div>
+                      <strong>app-release.apk</strong>
+                      <small data-i18n="mock.panel.installed">已安装 · 24.8 MB</small>
+                    </div>
+                    <span class="transfer-badge">OK</span>
+                  </div>
+                  <div class="transfer-row">
+                    <div>
+                      <strong>demo-banner.png</strong>
+                      <small data-i18n="mock.panel.saved">已保存到 Downloads</small>
+                    </div>
+                    <span class="transfer-badge">OK</span>
+                  </div>
+                </div>
+
+                <div class="panel-inner" id="panelQR" hidden>
+                  <div class="panel-head">
+                    <span data-i18n="mock.panel.qr">扫描二维码</span>
+                    <button type="button" class="panel-close" data-close-panel aria-label="Close">×</button>
+                  </div>
+                  <div class="qr-box">
+                    <div class="qr-pattern" aria-hidden="true">
+                      <i></i><i></i><i></i><i class="off"></i><i></i>
+                      <i></i><i class="off"></i><i></i><i></i><i class="off"></i>
+                      <i></i><i></i><i></i><i class="off"></i><i></i>
+                      <i class="off"></i><i></i><i class="off"></i><i></i><i></i>
+                      <i></i><i class="off"></i><i></i><i></i><i></i>
+                    </div>
+                    <span data-i18n="mock.panel.qrHint">使用虚拟摄像头投喂二维码图片</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" class="chip-ctrl" id="chipRotate" data-i18n="mock.ctrl.rotate">切换横竖屏</button>
+            <button type="button" class="chip-ctrl active" id="chipNav">底部导航栏：开</button>
+            <button type="button" class="chip-ctrl" id="chipFiles" data-i18n="mock.ctrl.files">文件传输侧栏</button>
+          </div>
+          <div class="stage-caption" data-i18n="mock.caption">概念演示窗口 · 点击工具栏按钮可直接体验交互</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="specs-strip">
+      <div class="container">
+        <div class="specs-row reveal">
+          <div class="spec-item">
+            <strong>~10 MB</strong>
+            <span data-i18n="spec.size">应用压缩包体积</span>
+          </div>
+          <div class="spec-item">
+            <strong>SwiftUI + Metal</strong>
+            <span data-i18n="spec.stack">纯原生界面与画面渲染</span>
+          </div>
+          <div class="spec-item">
+            <strong>ARM64</strong>
+            <span data-i18n="spec.arch">专为 Apple Silicon 优化</span>
+          </div>
+          <div class="spec-item">
+            <strong>Apache-2.0</strong>
+            <span data-i18n="spec.license">开源协议 · 不捆绑 SDK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker" data-i18n="feat.kicker">FEATURES</div>
+          <h2 data-i18n="feat.title">该有的趁手能力，不多不少</h2>
+          <p data-i18n="feat.sub">围绕日常开发、测试与预览打磨的原生体验，告别笨重的 Electron / JVM 管理界面。</p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-7 reveal">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              </div>
+              <span class="kbd">No Terminal</span>
+            </div>
+            <h3 data-i18n="feat.setup.t">免终端引导安装</h3>
+            <p data-i18n="feat.setup.d">首次启动图形化下载模拟器引擎、platform-tools 与 ARM64 系统镜像（可选 Android 15 AOSP / Google Play 与 Android 16），支持进度显示、取消下载和完整错误查看。</p>
+            <div class="card-foot">
+              <span class="pill-tag">Android 15</span>
+              <span class="pill-tag">Android 16</span>
+              <span class="pill-tag">Google Play</span>
+            </div>
+          </article>
+
+          <article class="card span-5 reveal">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 17h8"/></svg>
+              </div>
+              <span class="kbd">⇧⌘F / ⇧⌘K</span>
+            </div>
+            <h3 data-i18n="feat.win.t">自适应设备窗口</h3>
+            <p data-i18n="feat.win.d">支持等比缩放，内置「文件传输」与「扫描二维码」侧栏，底部虚拟导航键可随时开关。</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              </div>
+              <span class="kbd">⇧⌘L</span>
+            </div>
+            <h3 data-i18n="feat.rot.t">横竖屏切换</h3>
+            <p data-i18n="feat.rot.d">在竖屏与横屏之间快速切换，窗口尺寸与触控坐标自动同步映射。</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              </div>
+              <span class="kbd">⇧⌘S</span>
+            </div>
+            <h3 data-i18n="feat.shot.t">原生截屏</h3>
+            <p data-i18n="feat.shot.d">直接抓取安卓原始高清帧，自动保存至桌面并复制到系统剪贴板。</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </div>
+              <span class="kbd">⌘V / ⌘C</span>
+            </div>
+            <h3 data-i18n="feat.clip.t">双向剪贴板</h3>
+            <p data-i18n="feat.clip.d">Mac 与 Android 文本剪贴板双向同步，原生支持 ⌘V / ⌘C / ⌘X / ⌘A 快捷键。</p>
+          </article>
+
+          <article class="card span-6 reveal">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+              </div>
+              <span class="kbd">⇧⌘T</span>
+            </div>
+            <h3 data-i18n="feat.touch.t">Touch ID 虚拟指纹</h3>
+            <p data-i18n="feat.touch.d">通过 macOS Touch ID 本地验证后触发模拟器虚拟指纹触控，也可在设置中按需关闭验证。</p>
+          </article>
+
+          <article class="card span-6 reveal">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              </div>
+              <span class="kbd" data-i18n="feat.store.kbd">管理 ⌄</span>
+            </div>
+            <h3 data-i18n="feat.store.t">便捷存储管理</h3>
+            <p data-i18n="feat.store.d">支持单独清理开机快照（保留已装 App 与文件），或一键重置设备数据以回收磁盘空间。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker" data-i18n="arch.kicker">ARCHITECTURE</div>
+          <h2 data-i18n="arch.title">薄而透明，复用官方引擎</h2>
+          <p data-i18n="arch.sub">不魔改内核、不随包分发镜像，只把 macOS 前台交互做到干净利落。</p>
+        </div>
+
+        <div class="arch-panel reveal">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <div class="node-label">Frontend</div>
+              <strong>AndroidPane</strong>
+              <span data-i18n="arch.n1">SwiftUI 窗口管理 · Metal 画面呈现 · AppKit 输入与剪贴板</span>
+            </div>
+
+            <div class="arch-link" aria-hidden="true">
+              <span>gRPC / adb</span>
+              <span class="line-bar"></span>
+              <span>localhost</span>
+            </div>
+
+            <div class="arch-node">
+              <div class="node-label">Control Plane</div>
+              <strong>EmulatorController</strong>
+              <span data-i18n="arch.n2">streamScreenshot · sendTouch · sendKey · streamClipboard</span>
+            </div>
+
+            <div class="arch-link" aria-hidden="true">
+              <span>-no-window</span>
+              <span class="line-bar"></span>
+              <span>HVF / Metal</span>
+            </div>
+
+            <div class="arch-node">
+              <div class="node-label">Engine</div>
+              <strong>Android Emulator</strong>
+              <span data-i18n="arch.n3">Google 官方 ARM64 镜像 · 快照保存与快速恢复</span>
+            </div>
+          </div>
+
+          <div class="arch-notes">
+            <div>
+              <h4 data-i18n="arch.c1.t">零隐私越界</h4>
+              <p data-i18n="arch.c1.d">虚拟摄像头走模拟器的 imagefile: 后端，不请求也不调用 Mac 物理摄像头。</p>
+            </div>
+            <div>
+              <h4 data-i18n="arch.c2.t">快照式启停</h4>
+              <p data-i18n="arch.c2.d">正常停止时自动保存 default_boot 快照，下次打开即可快速回到工作现场。</p>
+            </div>
+            <div>
+              <h4 data-i18n="arch.c3.t">本地下载管理</h4>
+              <p data-i18n="arch.c3.d">SDK、镜像与虚拟设备统一存放在 Application Support/AndroidPane/，卸载干净。</p>
+            </div>
+          </div>
+
+          <div class="security-callout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div data-i18n="arch.security">
+              安全说明：macOS Touch ID 仅作为本地验证门卫，通过后向模拟器发送 adb emu finger touch 1，真实生物识别数据不会离开 macOS。模拟器虚拟指纹不具备硬件安全芯片隔离，不建议用于高敏感交易。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shortcuts -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker" data-i18n="sc.kicker">SHORTCUTS</div>
+          <h2 data-i18n="sc.title">顺手的键盘操作</h2>
+        </div>
+
+        <div class="shortcut-grid reveal">
+          <div class="shortcut-item"><span data-i18n="sc.back">返回</span><kbd class="kbd">⌘[</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.home">主屏幕</span><kbd class="kbd">⇧⌘H</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.recents">最近任务</span><kbd class="kbd">⇧⌘R</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.shot">截屏并复制</span><kbd class="kbd">⇧⌘S</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.rotate">切换横屏 / 竖屏</span><kbd class="kbd">⇧⌘L</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.finger">Touch ID → 虚拟指纹</span><kbd class="kbd">⇧⌘T</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.files">开关文件传输面板</span><kbd class="kbd">⇧⌘F</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.qr">开关扫描二维码面板</span><kbd class="kbd">⇧⌘K</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.settings">设备设置</span><kbd class="kbd">⇧⌘,</kbd></div>
+          <div class="shortcut-item"><span data-i18n="sc.edit">粘贴 / 复制 / 剪切 / 全选</span><kbd class="kbd">⌘V / C / X / A</kbd></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="download-box reveal">
+          <div>
+            <h2 data-i18n="dl.title">立即体验 AndroidPane</h2>
+            <p data-i18n="dl.sub">下载预构建的 Apple Silicon 版本，或使用本地 Xcode 从源码一键编译安装。</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/ChenZengQing/AndroidPane/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span data-i18n="dl.release">前往 GitHub Releases 下载</span>
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/ChenZengQing/AndroidPane/blob/main/README.zh-CN.md" id="readmeLink" target="_blank" rel="noopener noreferrer" data-i18n="dl.readme">
+                阅读文档
+              </a>
+            </div>
+            <p class="gatekeeper-note" data-i18n="dl.gatekeeper">
+              未公证的本地 / ad-hoc 构建首次打开如被 macOS 拦截，请前往「系统设置 → 隐私与安全性」点击「仍要打开」。
+            </p>
+          </div>
+
+          <div class="build-card">
+            <div class="build-card-head">
+              <span data-i18n="dl.buildLabel">从源码编译</span>
+              <button type="button" class="copy-btn" id="copyBuildBtn" data-i18n="dl.copy">复制命令</button>
+            </div>
+            <pre><code id="buildCmd">./Scripts/build-app.sh</code></pre>
+            <ul class="req-list">
+              <li data-i18n="req.chip">Apple Silicon (arm64)</li>
+              <li data-i18n="req.os">macOS 15+</li>
+              <li data-i18n="req.xcode">完整版 Xcode 16+</li>
+              <li data-i18n="req.disk">约 8 GB 可用空间</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <img src="./icon.png" alt="" width="24" height="24">
+          <span>AndroidPane</span>
+        </a>
+        <div class="footer-links">
+          <a href="https://github.com/ChenZengQing/AndroidPane" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ChenZengQing/AndroidPane/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/ChenZengQing/AndroidPane/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a>
+          <a href="https://github.com/ChenZengQing/AndroidPane/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>
+        </div>
+      </div>
+      <p class="footer-attribution" data-i18n="footer.attr">
+        Android 是 Google LLC 的商标。AndroidPane 为独立开源项目，与 Google 无隶属关系。应用图标中的 Android 小机器人轮廓修改自 Google 创作并共享的作品，遵循 Creative Commons 3.0 Attribution License。
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
