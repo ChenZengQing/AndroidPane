@@ -1,6 +1,6 @@
 # AndroidPane
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) | [Website](https://chenzengqing.github.io/AndroidPane/)
 
 AndroidPane is a lightweight, open-source Android emulator GUI for Apple Silicon Macs built natively with SwiftUI and Metal. It downloads Google's official Android Emulator on first launch, runs each device headless (`-no-window`), and renders the guest screen in a native Metal window.
 

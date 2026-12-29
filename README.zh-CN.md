@@ -1,6 +1,6 @@
 # AndroidPane
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 | [官网](https://chenzengqing.github.io/AndroidPane/)
 
 AndroidPane 是一款面向 Apple Silicon Mac 的开源轻量 Android 模拟器客户端，使用 **SwiftUI + Metal** 原生开发。首次启动时自动下载 Google 官方 Android Emulator，在后台以 `-no-window` 模式运行每台设备，并通过原生 Metal 窗口渲染画面。
 
